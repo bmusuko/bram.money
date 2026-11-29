@@ -5,7 +5,19 @@ interface Props {
   title: string;
   description?: string;
 }
-const { title, description = '' } = Astro.props;
+const {
+  title,
+  description = "Bram Musuko Panjaitan, software engineer in Singapore. Writing about money, code, and whatever I'm learning.",
+} = Astro.props;
+
+// Prefetch same-site pages when a link is hovered or touched, so clicks feel instant.
+// Browsers without Speculation Rules support simply ignore this; it ships no JS.
+const speculation = JSON.stringify({
+  prefetch: [{
+    where: { and: [{ href_matches: '/*' }, { not: { href_matches: '/rss.xml' } }] },
+    eagerness: 'moderate',
+  }],
+});
 ---
 <!DOCTYPE html>
 <html lang="en">
@@ -13,10 +25,14 @@ const { title, description = '' } = Astro.props;
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>{title}</title>
-  {description && <meta name="description" content={description}>}
+  <meta name="description" content={description}>
+  <meta name="color-scheme" content="light dark">
+  <meta name="theme-color" content="#fbfaf8" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#161615" media="(prefers-color-scheme: dark)">
   <link rel="canonical" href={new URL(Astro.url.pathname, Astro.site)}>
   <link rel="alternate" type="application/rss+xml" title="bram.money" href="/rss.xml">
   <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <script type="speculationrules" set:html={speculation} />
 </head>
 <body>
   <main>
