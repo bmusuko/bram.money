@@ -1,0 +1,21 @@
+---
+import Base from '../../layouts/Base.astro';
+import { getPosts, groupByMonth, ordinal } from '../../lib/posts';
+
+const groups = groupByMonth(await getPosts());
+---
+<Base title="Writing · Bram" description="Everything I've written.">
+  <a class="back" href="/">← Home</a>
+  <h1>Writing</h1>
+  {groups.map((g) => (
+    <>
+      <h3>{g.label}</h3>
+      <ul class="posts">
+        {g.posts.map((p) => (
+          <li><a href={`/blog/${p.id}/`}>{p.data.title}</a><span class="day">{ordinal(p.data.date.getUTCDate())}</span></li>
+        ))}
+      </ul>
+    </>
+  ))}
+  <p class="all"><a href="/rss.xml">RSS</a></p>
+</Base>

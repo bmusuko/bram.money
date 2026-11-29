@@ -1,0 +1,44 @@
+---
+import Base from '../layouts/Base.astro';
+import { Content, frontmatter as home } from '../../content/home.md';
+import { getPosts, groupByMonth, ordinal } from '../lib/posts';
+
+const RECENT = 8;
+const posts = await getPosts();
+const groups = groupByMonth(posts.slice(0, RECENT));
+---
+<Base title={home.name} description={home.description}>
+  <h1>{home.name}</h1>
+  <div class="prose"><Content /></div>
+
+  {posts.length > 0 && (
+    <>
+      <h2>Writing</h2>
+      {groups.map((g) => (
+        <>
+          <h3>{g.label}</h3>
+          <ul class="posts">
+            {g.posts.map((p) => (
+              <li><a href={`/blog/${p.id}/`}>{p.data.title}</a><span class="day">{ordinal(p.data.date.getUTCDate())}</span></li>
+            ))}
+          </ul>
+        </>
+      ))}
+      {posts.length > RECENT && <p class="all"><a href="/blog/">All posts</a></p>}
+    </>
+  )}
+
+  <h2>Work</h2>
+  <ul class="work">
+    {home.work.map((w: { years: string; company: string; role: string }) => (
+      <li><span class="yr">{w.years}</span><span>{w.company} <span class="role">· {w.role}</span></span></li>
+    ))}
+  </ul>
+
+  <h2>Elsewhere</h2>
+  <p>
+    {home.links.map((l: { label: string; url: string }, i: number) => (
+      <><a href={l.url}>{l.label}</a>{i < home.links.length - 1 ? ', ' : '.'}</>
+    ))}
+  </p>
+</Base>
