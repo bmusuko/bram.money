@@ -30,8 +30,8 @@ const groups = groupByMonth(posts.slice(0, RECENT));
 
   <h2>Work</h2>
   <ul class="work">
-    {home.work.map((w: { years: string; company: string; role: string }) => (
-      <li><span class="yr">{w.years}</span><span>{w.company} <span class="role">· {w.role}</span></span></li>
+    {home.work.map((w: { dates: string; company: string; role: string }) => (
+      <li><span class="yr">{w.dates}</span><span>{w.company} <span class="role">· {w.role}</span></span></li>
     ))}
   </ul>
 

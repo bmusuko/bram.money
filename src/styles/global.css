@@ -41,8 +41,13 @@ ul { list-style: none; }
 .posts .day { color: var(--muted); font-size: .8em; margin-left: .35rem; }
 .all { margin-top: 1rem; }
 
-.work li { display: grid; grid-template-columns: 5.5rem 1fr; padding: .2rem 0; }
-.work .yr { color: var(--muted); font-size: .85em; padding-top: .15rem; font-variant-numeric: tabular-nums; }
+.work li { display: grid; grid-template-columns: 9.5rem 1fr; gap: 0 .8rem; padding: .2rem 0; }
+.work .yr { color: var(--muted); font-size: .8em; padding-top: .2rem; font-variant-numeric: tabular-nums; white-space: nowrap; }
+/* On phones, put the dates on their own line above the company */
+@media (max-width: 30rem) {
+  .work li { grid-template-columns: 1fr; padding: .35rem 0; }
+  .work .yr { padding-top: 0; }
+}
 .work .role { color: var(--muted); }
 
 /* Markdown prose (home intro and posts) */
